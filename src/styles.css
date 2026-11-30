@@ -135,24 +135,10 @@ a:hover {
 }
 
 .brand-mark {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3px;
-  width: 2.4rem;
-  height: 2.4rem;
-  padding: 0.4rem;
-  border-radius: 9px;
-  background: var(--teal);
-}
-
-.brand-mark span:first-child {
-  background: #f4efe6;
-  border-radius: 2px;
-}
-
-.brand-mark span:last-child {
-  background: #f0d2c4;
-  border-radius: 2px;
+  display: block;
+  width: 3rem;
+  height: 3rem;
+  flex-shrink: 0;
 }
 
 .brand-name {
@@ -740,6 +726,11 @@ main {
     flex-direction: column;
     padding-top: 0.8rem;
     padding-bottom: 0.8rem;
+  }
+
+  .brand-mark {
+    width: 2.6rem;
+    height: 2.6rem;
   }
 
   .cards {
