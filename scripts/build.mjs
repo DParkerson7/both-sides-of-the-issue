@@ -170,7 +170,10 @@ function shell({ title, description, depth, current, body }) {
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
   <meta name="theme-color" content="#0b4f4c">
-  <link rel="icon" href="${prefix}favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="${prefix}favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="64x64" href="${prefix}assets/logo-mark-64.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="${prefix}assets/logo-mark.png">
+  <link rel="apple-touch-icon" href="${prefix}apple-touch-icon.png">
   <link rel="stylesheet" href="${prefix}assets/styles.css">
   <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -178,7 +181,7 @@ function shell({ title, description, depth, current, body }) {
   <a class="skip" href="#content">Skip to content</a>
   <header class="site-header">
     <a class="brand" href="${home}">
-      <span class="brand-mark" aria-hidden="true"><span></span><span></span></span>
+      <img class="brand-mark" src="${prefix}assets/logo-mark.png" width="48" height="48" alt="">
       <span class="brand-text">
         <span class="brand-name">Both Sides</span>
         <span class="brand-of">of the Issue</span>
@@ -370,7 +373,10 @@ await mkdir(path.join(docsDir, "issues"), { recursive: true });
 await mkdir(path.join(docsDir, "assets", "fonts"), { recursive: true });
 await cp(path.join(root, "src", "styles.css"), path.join(docsDir, "assets", "styles.css"));
 await cp(path.join(root, "src", "site.js"), path.join(docsDir, "assets", "site.js"));
-await cp(path.join(root, "src", "favicon.svg"), path.join(docsDir, "favicon.svg"));
+await cp(path.join(root, "src", "favicon.ico"), path.join(docsDir, "favicon.ico"));
+await cp(path.join(root, "src", "apple-touch-icon.png"), path.join(docsDir, "apple-touch-icon.png"));
+await cp(path.join(root, "src", "logo-mark.png"), path.join(docsDir, "assets", "logo-mark.png"));
+await cp(path.join(root, "src", "logo-mark-64.png"), path.join(docsDir, "assets", "logo-mark-64.png"));
 for (const font of await readdir(path.join(root, "src", "fonts"))) {
   await cp(path.join(root, "src", "fonts", font), path.join(docsDir, "assets", "fonts", font));
 }
